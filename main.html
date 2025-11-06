@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neural Network</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjs@11.8.0/lib/browser/math.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.8.0/dist/tf.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="styles.css">
+</head>
+
+<body>
+    <div class="header">
+        <div style="display: flex;">
+            <h2>Visualize a</h2>
+            <h2 id="nn">Neural Network</h2>
+        </div>
+        <div>Adjust Values.  See Changes in Real-Time.  Simple as that.</div>
+    </div>
+    <div class="settings">
+        <div class="layers">
+            <h2 style="font-size: 16px; width: 110px; height: 50px;">Propagation-Speed</h2>
+            <input type="range" name="animSpeed" id="animSpeed" min="10" max="1000" value="200">
+        </div>
+
+        <div class="layers">
+        <h2>
+            Layers
+        </h2>
+        <div id="layercount" style="display: flex; justify-content: center; align-items: center; color: white;border: 1px solid grey; height: 42px; width: 42px; border-radius: 4px 4px 4px 4px; background-color:rgb(30,30,30);
+        font-size: 20px;">
+           4
+        </div>
+        <button id="pluslayer">+</button>
+        
+        <button id="minuslayer">-</button>
+    </div>
+    <div class="layers">
+        <h2 style="font-size: 16px; width: 110px; height: 50px;">Activation Function</h2>
+        <select class="activation" id="activation">
+            <option value="sigmoid">Sigmoid</option>
+            <option value="relu">ReLu</option>
+        </select>
+    </div>
+    
+
+    
+    <div class="layers">
+        <h2 id="neurontext">
+            Neurons
+        </h2>
+        <div id="nodecount" style="display: flex; justify-content: center; align-items: center;color:white; border: 1px solid grey; height: 42px; width: 42px; border-radius: 4px 4px 4px 4px; background-color:rgb(30,30,30);
+        font-size: 20px;">
+           6
+        </div>
+        <button id="plusnode">+</button>
+        
+        <button id="minusnode">-</button>
+    </div>
+    <div class="layers">
+        <h2 style="font-size: 16px; width: 110px; height: 50px;">Learning Rate</h2>
+        <input type="range" min="0.01" max="1" value="0.3" step="0.01">
+    </div>
+    <div class="layers">
+        <h2 style="font-size: 16px; width: 110px; height: 50px;">Weights</h2>
+        <select class="activation" id="weights">
+            <option value="normal">Normal</option>
+            <option value="linear">Linear</option>
+            <option value="random">Random</option>
+
+        </select>
+    </div>
+    <div class="layers">
+        <h2 style="font-size: 16px; width: 110px; height: 50px;">Epoch</h2>
+        <input type="range" id="epoch" min="10" max="1000" value="200">
+    </div>
+    <div class="layers">
+        <h2 style="font-size: 16px; width: 110px; height: 50px;">Dataset</h2>
+        <select class="activation" id="dataset">
+            <option value="data1">DataSet 1</option>
+            <option value="data2">DataSet 2</option>
+            <option value="data3">DataSet 3</option>
+        </select>
+    </div>
+
+        <button class="playbutton" id="start" data-state="play">
+            <i class="fa-solid fa-play"></i>
+        </button>
+    </div>
+
+    <div class="mainScreentopics">
+        <p>The Network</p>
+        <p>Dataset</p>
+    </div>
+
+    <div class="mainScreen">
+        <canvas height="500" width="900" id="canvas"></canvas>
+        <canvas id="chart" height="500" width="400"></canvas>
+    </div>
+    <div style="height:30px;width:95%;display: grid; grid-template-columns: 500px auto; color: white; text-align: center; text-shadow: 2px 2px 5px grey; font-size: 20px; font-family: monospace;">
+        <p>Loss Function</p>
+    </div>
+    <div style="display:grid; grid-template-columns: 510px 16em auto; width: 95%; margin-top: 20px;">
+        <canvas id="chart1" height="400" width="500"></canvas>
+        <div class="layers">
+            <h2 style="font-size: 16px; width: 110px; height: 50px;">Model</h2>
+            <select class="activation">
+                <option>Default</option>
+                <option>Load your Model</option>
+
+            </select>
+        </div>
+        <div class="desc">
+            <div style="width: 2px; height: 100%; background-color: grey; margin-right: 2em"></div>
+            <div>
+                <h1>What is it?</h1>
+                <p>What you're seeing is an actual neural network, not just fancy animations.  The dataset provides simple, numerical data that is fed into the network repeatedly upto a number of iterations which is determined by epoch.</p>
+                <p>The Network "learns" from the data, and then predicts it without using any regression lines or straightforward mathematical formulas, essentially proving it has a "memory".</p>
+                <p>See the changes in real time as the model learns and predicts simultaneously, which is compared directly in the dataset chart.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="nnscript.js"></script>
+    
+</body>
+</html>
